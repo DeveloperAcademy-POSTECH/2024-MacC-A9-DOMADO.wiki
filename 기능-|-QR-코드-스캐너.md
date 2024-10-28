@@ -1,6 +1,6 @@
 
 
-## 기본 설정
+## 🛠 기본 설정
 
 ### 1) CodeScanner 패키지 추가
 
@@ -19,7 +19,7 @@ Info.plist에 카메라 사용 권한 설명을 추가합니다
 <string>자전거 대여를 위해 QR 코드를 스캔하려면 카메라 접근 권한이 필요합니다.</string>
 ```
 
-## 코드 구현
+## 💻 코드 구현
 
 ### 1) 기본 구조
 ```swift
@@ -120,7 +120,7 @@ struct QRScannerView: View {
 }
 ```
 
-## 주요 기능 설명
+## 🧐 주요 기능 설명
 
 ### CodeScannerView 매개변수
 - `codeTypes`: 스캔할 코드 유형 배열 (예: [.qr])
@@ -131,7 +131,7 @@ struct QRScannerView: View {
 - 시뮬레이터: 카메라를 사용할 수 없어 `simulatedData`를 반환
 - 실제 기기: 실제 카메라를 통한 QR 코드 스캔
 
-## 활용 예시
+## 📋 활용 예시
 
 ### 1) 기본적인 사용
 ```swift
