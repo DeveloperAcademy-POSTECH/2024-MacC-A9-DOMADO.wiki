@@ -170,6 +170,95 @@ CodeScannerView(codeTypes: [.qr], simulatedData: "테스트", completion: handle
     )
 ```
 
+### 3) 캡쳐 예시
+```swift
+
+import SwiftUI
+import CodeScanner
+
+struct ContentView: View {
+    @State private var isShowingScanner = false
+    @State private var scannedCodes: [ScannedCode] = []
+    @State private var showingAlert = false
+    @State private var alertMessage = ""
+    
+    var body: some View {
+        NavigationView {
+            VStack {
+                // 스캔된 코드 목록
+                if scannedCodes.isEmpty {
+                    ContentUnavailableView(
+                        "스캔된 QR 코드가 없습니다",
+                        systemImage: "qrcode",
+                        description: Text("QR 코드를 스캔해보세요")
+                    )
+                } else {
+                    List {
+                        ForEach(scannedCodes) { code in
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text(code.content)
+                                    .font(.headline)
+                                Text(code.timestamp, style: .time)
+                                    .font(.caption)
+                                    .foregroundColor(.secondary)
+                            }
+                            .padding(.vertical, 4)
+                        }
+                    }
+                }
+            }
+            .navigationTitle("QR 스캐너")
+            .toolbar {
+                Button(action: {
+                    isShowingScanner = true
+                }) {
+                    Image(systemName: "qrcode.viewfinder")
+                    Text("스캔")
+                }
+            }
+            .sheet(isPresented: $isShowingScanner) {
+                CodeScannerView(
+                    codeTypes: [.qr],
+                    simulatedData: "테스트 QR 코드\nhttps://example.com",
+                    completion: handleScan
+                )
+            }
+            .alert("스캔 결과", isPresented: $showingAlert) {
+                Button("확인", role: .cancel) { }
+            } message: {
+                Text(alertMessage)
+            }
+        }
+    }
+    
+    func handleScan(result: Result<ScanResult, ScanError>) {
+        isShowingScanner = false
+        
+        switch result {
+        case .success(let result):
+            // 스캔 성공 처리
+            let newCode = ScannedCode(content: result.string)
+            scannedCodes.insert(newCode, at: 0)  // 최신 스캔을 위에 추가
+            alertMessage = "스캔 성공: \(result.string)"
+        case .failure(let error):
+            // 스캔 실패 처리
+            alertMessage = "스캔 실패: \(error.localizedDescription)"
+        }
+        
+        showingAlert = true
+    }
+}
+
+// 스캔된 QR 코드를 저장할 모델
+struct ScannedCode: Identifiable {
+    let id = UUID()
+    let content: String
+    let timestamp = Date()
+}
+
+```
+
+
 ## 캡쳐
 
 <img src="https://github.com/user-attachments/assets/db78c3e3-6433-4d58-bff2-a8c671c4a5aa" width="280" height="550" />
