@@ -169,3 +169,9 @@ CodeScannerView(codeTypes: [.qr], simulatedData: "테스트", completion: handle
             .frame(width: 200, height: 200)
     )
 ```
+
+## 캡쳐
+
+<img src="https://github.com/user-attachments/assets/db78c3e3-6433-4d58-bff2-a8c671c4a5aa" width="280" height="550" />
+
+<img src="https://github.com/user-attachments/assets/4d1528d9-5e67-4c51-a93d-b9b7c258f605" width="280" height="550" />
